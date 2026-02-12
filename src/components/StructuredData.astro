@@ -1,0 +1,171 @@
+---
+import { getLangFromUrl, regionData } from '../utils/i18n';
+
+interface Props {
+  type?: 'organization' | 'service' | 'article';
+  title?: string;
+  description?: string;
+}
+
+const { type = 'organization', title, description } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const region = regionData[lang];
+const baseUrl = Astro.site?.href || 'https://varadero-taxi.com';
+
+// Datos de la organización
+const organizationData = {
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "name": "Varadero Taxi",
+  "alternateName": "Taxi Varadero Cuba",
+  "url": baseUrl,
+  "logo": `${baseUrl}/icons/taxi-favicon.svg`,
+  "image": `${baseUrl}/images/varadero-taxi-og.jpg`,
+  "description": description || "Professional taxi service in Varadero, Cuba. Safe transfers between Varadero, Havana, Matanzas and airport.",
+  "telephone": region.phone,
+  "email": "taxivaraderocuba@gmail.com",
+  "currenciesAccepted": region.currency,
+  "paymentAccepted": ["Cash", "USD", "EUR"],
+  "priceRange": "$35-$300",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Varadero",
+      "addressCountry": "CU"
+    },
+    {
+      "@type": "City",
+      "name": "Havana", 
+      "addressCountry": "CU"
+    },
+    {
+      "@type": "City",
+      "name": "Matanzas",
+      "addressCountry": "CU"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "CU",
+    "addressRegion": "Matanzas",
+    "addressLocality": "Varadero"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "23.1478",
+    "longitude": "-81.2471"
+  },
+  "openingHours": "Mo-Su 00:00-23:59",
+  "serviceType": "Taxi Service",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Taxi Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Varadero to Havana Transfer",
+          "description": "2-hour direct trip with professional driver and guide"
+        },
+        "price": "160",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer", 
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Airport Transfer",
+          "description": "Direct transfer between Varadero and airport"
+        },
+        "price": "35",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service", 
+          "name": "Varadero to Matanzas",
+          "description": "1-hour trip with city tour included"
+        },
+        "price": "70",
+        "priceCurrency": "USD"
+      }
+    ]
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": region.phone,
+      "contactType": "customer service",
+      "availableLanguage": ["Spanish", "English", "French"],
+      "areaServed": "CU"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61575747967543",
+    "https://instagram.com/taxi.varadero"
+  ]
+};
+
+// Datos específicos por región para targeting
+if (region.targetCountries) {
+  organizationData.areaServed.push(...region.targetCountries.map(country => ({
+    "@type": "Country",
+    "name": country
+  })));
+}
+
+// Datos para artículos de blog
+const articleData = title ? {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "author": {
+    "@type": "Organization",
+    "name": "Varadero Taxi"
+  },
+  "publisher": {
+    "@type": "Organization", 
+    "name": "Varadero Taxi",
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${baseUrl}/icons/taxi-favicon.svg`
+    }
+  },
+  "datePublished": new Date().toISOString(),
+  "dateModified": new Date().toISOString(),
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": Astro.url.href
+  }
+} : null;
+
+const structuredData = type === 'article' && articleData ? articleData : organizationData;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+<!-- Datos adicionales para SEO local -->
+{region.targetCountries && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    "name": "Cuba Taxi Tours",
+    "description": "Professional taxi and tour services for international visitors to Cuba",
+    "touristType": region.targetCountries.map(country => `Visitors from ${country}`),
+    "includesAttraction": [
+      {
+        "@type": "TouristAttraction",
+        "name": "Old Havana",
+        "description": "UNESCO World Heritage historic center"
+      },
+      {
+        "@type": "TouristAttraction", 
+        "name": "Varadero Beach",
+        "description": "Beautiful Caribbean beach destination"
+      }
+    ]
+  })} />
+)}

@@ -1,0 +1,71 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// Определить вручную посты блога на русском языке
+const blogPosts = [
+  {
+    url: '/blog/cuba-travel-guide-russians',
+    title: 'Полный Путеводитель по Кубе для Россиян - Транспорт и Советы',
+    date: '2025-01-15',
+    summary: 'Важный путеводитель для российских туристов, посещающих Кубу. Советы по транспорту, обмену валют и обязательные к посещению места из Варадеро.',
+    image: '/images/flags/rusia.webp',
+    tags: ['Россия', 'Путешествие на Кубу', 'Варадеро', 'Советы путешественникам']
+  },
+  {
+    url: '/blog/cuba-travel-guide-canadians',
+    title: 'Полный Путеводитель по Кубе для Канадцев - Транспорт и Советы',
+    date: '2025-01-15',
+    summary: 'Важный путеводитель для канадских туристов, посещающих Кубу. Советы по транспорту, обмену валют и обязательные к посещению места из Варадеро.',
+    image: '/images/flags/canada.webp',
+    tags: ['Канада', 'Путешествие на Кубу', 'Варадеро', 'Советы путешественникам']
+  },
+  {
+    url: '/blog/guide-voyage-cuba-francais',
+    title: 'Полный Путеводитель по Кубе для Французов - Транспорт и Советы',
+    date: '2025-01-15',
+    summary: 'Важный путеводитель для французских туристов, посещающих Кубу. Советы по транспорту, обмену валют и обязательные к посещению места из Варадеро.',
+    image: '/images/flags/francia.webp',
+    tags: ['Франция', 'Путешествие на Кубу', 'Варадеро', 'Советы путешественникам']
+  },
+  {
+    url: '/blog/anuncios',
+    title: 'Откройте для себя Варадеро в последнем квартале 2025: Специальные События и Уникальные Впечатления',
+    date: '2025-10-01',
+    summary: 'Варадеро ждет вас в последнем квартале 2025 года со специальными событиями, культурными фестивалями и эксклюзивными мероприятиями для лучшего завершения года',
+    image: '/images/flags/cuba.jpg',
+    tags: ['Варадеро', 'Q4 2025', 'Фестивали', 'События', 'Куба']
+  }
+];
+---
+
+<Layout title="Новости - Последние Новости и Предложения на Кубе">
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-red-600 mb-8">Новости: Последние Предложения на Кубе</h1>
+    <p class="mb-6 text-gray-700">Откройте для себя последние новости, советы и предложения для путешественников на Кубе и в Варадеро. Оставайтесь в курсе и воспользуйтесь лучшими возможностями!</p>
+    <div class="flex flex-col gap-10 items-center">
+      {blogPosts.map(post => (
+        <a href={post.url} class="w-full max-w-2xl bg-white rounded-2xl shadow-xl hover:shadow-2xl transition border border-yellow-300 p-8 flex flex-col md:flex-row gap-4">
+          <div class="flex-shrink-0 w-16 h-16 mb-4 md:mb-0 md:mr-4">
+            <img
+              src={post.image}
+              alt={post.title}
+              class="w-full h-full object-contain rounded-full bg-white shadow-md"
+            />
+          </div>
+          <div class="flex-1">
+            <h2 class="text-2xl font-bold text-red-700 mb-2">{post.title}</h2>
+            <p class="text-gray-600 mb-2 text-sm">{post.date}</p>
+            <p class="text-gray-700 mb-3">{post.summary}</p>
+            <div class="flex flex-wrap gap-2">
+              {post.tags.map(tag => (
+                <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

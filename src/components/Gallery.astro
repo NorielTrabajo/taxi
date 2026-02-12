@@ -1,0 +1,29 @@
+---
+const galleryItems = [
+  { title: 'Varadero - Havana', image: '/images/vh.webp' },
+  { title: 'Cuevas de Bellamar', image: '/images/bella.webp' },
+  { title: 'Varadero - Airport-Varadero', image: '/images/airport.webp' },
+  { title: 'Varadero - Playa Larga', image: '/images/playa.jpg' },
+  { title: 'Morro- Cabaña', image: '/images/morro3.webp' },
+  { title: 'Cuevas de Saturno & Playa Coral', image: '/images/saturno.jpg' },
+  { title: 'Cienfuegos', image: '/images/cien.webp' },
+  { title: 'Trinidad', image: '/images/tri.jpg' },
+  { title: 'Custom Tour', image: '/images/tour.jpg' }
+];
+---
+
+<h2 class="text-2xl sm:text-3xl font-bold text-red-600 text-center mb-8">Places to Visit</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+  {galleryItems.map((item) => (
+    <div class="relative group overflow-hidden rounded-lg shadow-lg">
+      <img
+        src={item.image}
+        alt={item.title}
+        class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+      />
+      <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <h3 class="text-white text-lg font-bold text-center px-4">{item.title}</h3>
+      </div>
+    </div>
+  ))}
+</div>

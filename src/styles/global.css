@@ -1,0 +1,153 @@
+/* Tailwind directives removed. Make sure to process this file with Tailwind CLI or PostCSS if you want to use them. */
+/* Animaciones personalizadas */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Clases de animación */
+.animate-fade-in {
+  animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slideIn 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 1s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Estilos base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #fefce8; /* bg-yellow-50 */
+}
+
+/* Estilos para el botón de WhatsApp */
+.whatsapp-button {
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.1);
+}
+
+/* Estilos para el menú móvil */
+.mobile-menu {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Estilos para los enlaces */
+a {
+  transition: color 0.3s ease;
+}
+
+/* Estilos para los botones */
+button {
+  transition: all 0.3s ease;
+}
+
+/* Estilos para las tarjetas */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos personalizados para el contenido Markdown */
+.post-md {
+  max-width: 700px;
+  margin: 2rem auto;
+  background: #fffbe8;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  padding: 2rem 1.5rem;
+  border: 1px solid #ffe066;
+}
+
+.post-md h1,
+.post-md h2,
+.post-md h3 {
+  color: #c81e1e;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.post-md ul,
+.post-md ol {
+  margin-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.post-md li {
+  margin-bottom: 0.5em;
+  line-height: 1.7;
+}
+
+.post-md blockquote {
+  border-left: 4px solid #ffe066;
+  background: #fffde7;
+  color: #b59f00;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  font-style: italic;
+  border-radius: 0.5em;
+}
+
+.post-date {
+  color: #888;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}

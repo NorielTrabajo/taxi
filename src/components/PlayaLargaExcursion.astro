@@ -1,0 +1,270 @@
+---
+import { getLangFromUrl, useTranslations } from '../utils/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Traducciones específicas para este componente
+const translations = {
+  es: {
+    title: 'Excursión a Playa Larga',
+    subtitle: 'Oferta Especial',
+    description: 'Disfruta de un día completo en uno de los destinos más hermosos de Cuba, con transporte, hospedaje y alimentación incluidos.',
+    badge: 'Todo Incluido',
+    dayTrip: 'Excursión de un día completo',
+    included: 'Viaje, hospedaje y alimentación incluidos',
+    transport: 'Transporte',
+    transportDesc: 'Ida y vuelta desde Varadero',
+    lodging: 'Hospedaje',
+    lodgingDesc: 'Alojamiento confortable',
+    food: 'Alimentación',
+    foodDesc: 'Desayuno, almuerzo y cena',
+    guide: 'Guía Turístico',
+    guideDesc: 'Experto conocedor local',
+    experience: 'Experiencia Única',
+    experienceDesc: 'Disfruta de la belleza natural de la Bahía de Cochinos',
+    book: 'Reservar Ahora',
+    moreInfo: 'Más Información',
+    flexible: 'Reserva Flexible',
+    confirmation: 'Confirmación Inmediata',
+    cancellation: 'Cancelación Gratuita'
+  },
+  en: {
+    title: 'Playa Larga Excursion',
+    subtitle: 'Special Offer',
+    description: 'Enjoy a full day in one of Cuba\'s most beautiful destinations, with transportation, accommodation, and meals included.',
+    badge: 'All Inclusive',
+    dayTrip: 'Full day excursion',
+    included: 'Travel, lodging and food included',
+    transport: 'Transportation',
+    transportDesc: 'Round trip from Varadero',
+    lodging: 'Accommodation',
+    lodgingDesc: 'Comfortable lodging',
+    food: 'Meals',
+    foodDesc: 'Breakfast, lunch and dinner',
+    guide: 'Tour Guide',
+    guideDesc: 'Expert local guide',
+    experience: 'Unique Experience',
+    experienceDesc: 'Enjoy the natural beauty of the Bay of Pigs',
+    book: 'Book Now',
+    moreInfo: 'More Information',
+    flexible: 'Flexible Booking',
+    confirmation: 'Instant Confirmation',
+    cancellation: 'Free Cancellation'
+  },
+  fr: {
+    title: 'Excursion à Playa Larga',
+    subtitle: 'Offre Spéciale',
+    description: 'Profitez d\'une journée complète dans l\'une des plus belles destinations de Cuba, avec transport, hébergement et repas inclus.',
+    badge: 'Tout Compris',
+    dayTrip: 'Excursion d\'une journée complète',
+    included: 'Voyage, hébergement et repas inclus',
+    transport: 'Transport',
+    transportDesc: 'Aller-retour depuis Varadero',
+    lodging: 'Hébergement',
+    lodgingDesc: 'Logement confortable',
+    food: 'Repas',
+    foodDesc: 'Petit-déjeuner, déjeuner et dîner',
+    guide: 'Guide Touristique',
+    guideDesc: 'Guide local expert',
+    experience: 'Expérience Unique',
+    experienceDesc: 'Profitez de la beauté naturelle de la Baie des Cochons',
+    book: 'Réserver Maintenant',
+    moreInfo: 'Plus d\'Informations',
+    flexible: 'Réservation Flexible',
+    confirmation: 'Confirmation Instantanée',
+    cancellation: 'Annulation Gratuite'
+  },
+  ru: {
+    title: 'Экскурсия в Плайя-Ларга',
+    subtitle: 'Специальное Предложение',
+    description: 'Насладитесь полным днем в одном из самых красивых мест Кубы, включая транспорт, проживание и питание.',
+    badge: 'Всё Включено',
+    dayTrip: 'Полнодневная экскурсия',
+    included: 'Транспорт, проживание и питание включены',
+    transport: 'Транспорт',
+    transportDesc: 'Туда и обратно из Варадеро',
+    lodging: 'Проживание',
+    lodgingDesc: 'Комфортное размещение',
+    food: 'Питание',
+    foodDesc: 'Завтрак, обед и ужин',
+    guide: 'Экскурсовод',
+    guideDesc: 'Опытный местный гид',
+    experience: 'Уникальный Опыт',
+    experienceDesc: 'Насладитесь природной красотой Залива Свиней',
+    book: 'Забронировать Сейчас',
+    moreInfo: 'Подробнее',
+    flexible: 'Гибкое Бронирование',
+    confirmation: 'Мгновенное Подтверждение',
+    cancellation: 'Бесплатная Отмена'
+  }
+};
+
+// Obtener las traducciones según el idioma actual
+const tr = translations[lang] || translations.es;
+---
+
+<div class="bg-gradient-to-br from-blue-50 to-green-50 py-16 px-4 sm:px-6 lg:px-8 rounded-2xl shadow-xl my-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      
+      <!-- Image Section -->
+      <div class="relative">
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+          <img 
+            src="/images/playa.jpg" 
+            alt={tr.title + " - " + tr.dayTrip} 
+            class="w-full h-96 object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="bg-white/90 backdrop-blur-sm rounded-lg p-4">
+              <h3 class="text-lg font-bold text-gray-800 mb-2">
+                {tr.dayTrip}
+              </h3>
+              <p class="text-sm text-gray-600">
+                {tr.included}
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating badge -->
+        <div class="absolute -top-4 -right-4 bg-green-600 text-white px-4 py-2 rounded-full shadow-lg">
+          <span class="text-sm font-bold">{tr.badge}</span>
+        </div>
+      </div>
+
+      <!-- Content Section -->
+      <div class="space-y-8">
+        <!-- Header -->
+        <div class="space-y-4">
+          <div class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            {tr.subtitle}
+          </div>
+          
+          <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+            {tr.title}
+          </h2>
+          
+          <p class="text-xl text-gray-600 leading-relaxed">
+            {tr.description}
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="flex items-start space-x-3">
+            <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1v-5h2a1 1 0 00.9-.5l1.08-1.8A3 3 0 0013.8 5H8.5v.5A1.5 1.5 0 017 7H4a1 1 0 00-1 1v3a1 1 0 001 1h3a1.5 1.5 0 011.5 1.5V15H3z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900">{tr.transport}</h4>
+              <p class="text-sm text-gray-600">{tr.transportDesc}</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-3">
+            <div class="flex-shrink-0 w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900">{tr.lodging}</h4>
+              <p class="text-sm text-gray-600">{tr.lodgingDesc}</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-3">
+            <div class="flex-shrink-0 w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 3a1 1 0 000 2h11a1 1 0 100-2H3zM3 7a1 1 0 000 2h5a1 1 0 000-2H3zM3 11a1 1 0 100 2h4a1 1 0 100-2H3zM13 16a1 1 0 102 0v-5.586l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 101.414 1.414L13 10.414V16z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900">{tr.food}</h4>
+              <p class="text-sm text-gray-600">{tr.foodDesc}</p>
+            </div>
+          </div>
+
+          <div class="flex items-start space-x-3">
+            <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-gray-900">{tr.guide}</h4>
+              <p class="text-sm text-gray-600">{tr.guideDesc}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlight Box -->
+        <div class="bg-gradient-to-r from-green-500 to-blue-600 rounded-lg p-4 text-white">
+          <div class="flex items-center space-x-3">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5 2a1 1 0 011 1v1h1a1 1 0 010 2H6v1a1 1 0 01-2 0V6H3a1 1 0 010-2h1V3a1 1 0 011-1zm0 10a1 1 0 011 1v1h1a1 1 0 110 2H6v1a1 1 0 11-2 0v-1H3a1 1 0 110-2h1v-1a1 1 0 011-1zM12 2a1 1 0 01.967.744L14.146 7.2 17.5 9.134a1 1 0 010 1.732l-3.354 1.935-1.18 4.455a1 1 0 01-1.933 0L9.854 12.8 6.5 10.866a1 1 0 010-1.732l3.354-1.935 1.18-4.455A1 1 0 0112 2z" clip-rule="evenodd"/>
+            </svg>
+            <div>
+              <h4 class="font-bold">{tr.experience}</h4>
+              <p class="text-sm opacity-90">{tr.experienceDesc}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a 
+            href="/reservar"
+            class="inline-flex items-center justify-center px-8 py-4 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+          >
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+            </svg>
+            {tr.book}
+          </a>
+          
+          <a 
+            href="https://wa.me/+5355555555"
+            class="inline-flex items-center justify-center px-8 py-4 border-2 border-green-600 text-green-600 font-bold rounded-lg hover:bg-green-600 hover:text-white transition duration-300"
+          >
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+            </svg>
+            {tr.moreInfo}
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="flex flex-wrap gap-4 text-sm text-gray-500">
+          <div class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <span class="whitespace-normal">{tr.flexible}</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <span class="whitespace-normal">{tr.confirmation}</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+            </svg>
+            <span class="whitespace-normal">{tr.cancellation}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

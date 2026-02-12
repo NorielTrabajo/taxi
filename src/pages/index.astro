@@ -1,0 +1,233 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Banner from '../components/banner.astro';
+import QuienesSomos from '../components/quienes-somos.astro';
+import Gallery from '../components/Gallery.astro';
+import TeamTravel from '../components/TeamTravel.astro';
+import PersonalTrip from '../components/PersonalTrip.astro';
+import PlayaLargaExcursion from '../components/PlayaLargaExcursion.astro';
+import { getLangFromUrl, useTranslations } from '../utils/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+// Posts del blog definidos manualmente
+const posts = [
+   {
+    frontmatter: {
+      title: 'Descubre Varadero en el Último Trimestre 2025: Eventos Especiales y Experiencias Únicas',
+      date: '2025-10-01',
+      summary: 'Varadero te espera en el último trimestre de 2025 con eventos especiales, festivales culturales y actividades exclusivas para cerrar el año de la mejor manera',
+      image: '/images/flags/cuba.jpg',
+      tags: ['Varadero', 'Q4 2025', 'Festivales', 'Eventos', 'Cuba']
+    },
+    url: '/blog/anuncios'
+  },
+  {
+    frontmatter: {
+      title: 'Complete Cuba Travel Guide for Canadians - Varadero Taxi Tips',
+      date: '2025-01-15',
+      summary: 'Essential travel guide for Canadian tourists visiting Cuba. Transportation tips, currency exchange, and must-visit destinations from Varadero.',
+      image: '/images/flags/canada.webp',
+      tags: ['Canada', 'Cuba Travel', 'Varadero', 'Travel Tips']
+    },
+    url: '/blog/cuba-travel-guide-canadians'
+  },
+  {
+    frontmatter: {
+      title: 'Guide Complet de Voyage à Cuba pour les Français - Conseils Taxi Varadero',
+      date: '2025-01-15',
+      summary: 'Guide de voyage essentiel pour les touristes français visitant Cuba. Conseils de transport, change de devises et destinations incontournables depuis Varadero.',
+      image: '/images/flags/francia.webp',
+      tags: ['France', 'Voyage Cuba', 'Varadero', 'Conseils Voyage']
+    },
+    url: '/blog/guide-voyage-cuba-francais'
+  },
+  {
+    frontmatter: {
+      title: 'Полный Путеводитель по Кубе для Россиян - Транспорт и Советы',
+      date: '2025-01-15',
+      summary: 'Важный путеводитель для российских туристов, посещающих Кубу. Советы по транспорту, обмену валют и обязательные к посещению места из Варадеро.',
+      image: '/images/flags/rusia.webp',
+      tags: ['Россия', 'Путешествие на Кубу', 'Варадеро', 'Советы путешественникам']
+    },
+    url: '/blog/cuba-travel-guide-russians'
+  }
+
+];
+
+const packages = [
+  {
+    title: 'Varadero - Havana',
+    price: '160',
+    image: '/images/vh.webp',
+    features: [
+      '2-hour direct trip',
+      'Hotel pickup',
+      'Air conditioning',
+      'Guide included'
+    ]
+  },
+  {
+    title: 'Varadero - Matanzas',
+    price: '70',
+    image: '/images/vm.webp',
+    features: [
+      '1-hour direct trip',
+      'Hotel pickup',
+      'Air conditioning',
+      'Guide included'
+    ]
+  },
+  {
+    title: 'Varadero - Airport-Varadero',
+    price: '35',
+    image: '/images/airport.webp',
+    features: [
+      '30-minutes direct trip',
+      'Hotel pickup',
+      'Air conditioning'
+    ]
+  },
+  {
+    title: 'Varadero - Havana-Airport',
+    price: '100',
+    image: '/images/airporth.webp',
+    features: [
+      '2-hours direct trip',
+      'Hotel pickup',
+      'Air conditioning'
+    ]
+  },
+  {
+    title: 'Varadero - Playa Larga',
+    price: '160',
+    image: '/images/playa.jpg',
+    features: [
+      '2-hour direct trip',
+      'Hotel pickup',
+      'Air conditioning',
+      'Guide included'
+    ]
+  },
+  {
+    title: 'Cuevas de Saturno & Playa Coral',
+    price: '50',
+    image: '/images/cs.webp',
+    features: [
+      'No guide included',
+      'Visit two attractions',
+      'Hotel pickup'
+    ]
+  },
+  {
+    title: 'Custom Tour',
+    price: '300',
+    image: '/images/tour.jpg',
+    features: [
+      'Personalized itinerary',
+      'Duration: 6-8 hours',
+      'Tour guide',
+      'Photo stops',
+      'Lunch included'
+    ]
+  },
+  {
+    title: 'Varadero - Cienfuegos',
+    price: '200',
+    image: '/images/cien.webp',
+    features: [
+      '3-hour direct trip',
+      'Hotel pickup',
+      'Air conditioning',
+      'Guide included'
+    ]
+  },
+  {
+    title: 'Varadero - Trinidad',
+    price: '300',
+    image: '/images/tri.jpg',
+    features: [
+      '3-hour direct trip',
+      'Hotel pickup',
+      'Air conditioning',
+      'Guide included'
+    ]
+  }
+];
+---
+
+<Layout title="Varadero Taxi - Reliable Taxi Service in Cuba">
+  <main class="container mx-auto px-4 py-8">
+    <Banner />
+    <section class="text-center mb-12 animate-fade-in [animation-delay:0.8s]">
+      <img src="/images/logo.webp" alt="Logo" class="mx-auto mb-4 w-32 h-auto" />
+      <h1 class="text-4xl font-bold text-red-600 mb-4">Welcome to  Taxi Varadero!</h1>
+      <p class="text-xl text-gray-700">Your trusted taxi service for travel between Varadero, Havana, and Matanzas</p>
+    </section>
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold text-red-600 mb-6 text-left">Noticias y Ofertas</h2>
+      <div class="flex flex-col gap-6">
+        {posts.slice(0,3).map(post => (
+          <a href={post.url} class="flex flex-col md:flex-row bg-white rounded-lg shadow hover:shadow-lg transition border border-yellow-300 overflow-hidden">
+            {post.frontmatter.image && (
+              <img src={post.frontmatter.image} alt={post.frontmatter.title} class="w-full md:w-40 h-32 object-cover md:rounded-l-lg" loading="lazy" />
+            )}
+            <div class="flex-1 p-4 flex flex-col justify-between">
+              <div>
+                <h2 class="text-lg font-bold text-red-700 mb-1">{post.frontmatter.title}</h2>
+                <p class="text-gray-600 mb-1 text-xs">{post.frontmatter.date}</p>
+                <p class="text-gray-700 text-sm truncate">{post.frontmatter.summary}</p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="text-right mt-2">
+        <a href="/blog" class="text-yellow-600 hover:underline font-semibold">Ver todas las noticias →</a>
+      </div>
+    </section>
+    <QuienesSomos />
+    <section class="grid md:grid-cols-3 gap-8 mb-12">
+      {packages.map((pkg) => (
+        <div class="bg-white p-6 rounded-lg shadow-lg border-2 border-yellow-400 animate-scale-in hover:animate-float">
+          <img src={pkg.image} alt={pkg.title} class="w-full h-48 object-cover rounded-lg mb-4" />
+          <h2 class="text-2xl font-bold text-red-600 mb-4">{pkg.title}</h2>
+          <div class="text-3xl font-bold text-green-600 mb-4">${pkg.price} USD</div>
+          <ul class="text-gray-700 mb-4">
+            {pkg.features.map((feature) => (
+              <li class="flex items-center">
+                <svg class="w-4 h-4 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <a href="/paquetes" class="block bg-red-600 text-white px-6 py-2 rounded-full hover:bg-red-700 transition duration-300 text-center mb-2">
+            Ver Paquetes
+          </a>
+        </div>
+      ))}
+    </section>
+    <!-- Check if PersonalTrip component exists and is properly imported -->
+
+    <!-- Personal Trip Section -->
+    <PersonalTrip />
+
+    <!-- Team Travel Section -->
+    <TeamTravel />
+
+    <!-- Sección de Excursión a Playa Larga -->
+     <section class="py-16 bg-gray-50">
+       <div class="container mx-auto px-4">
+         <div class="text-center mb-12">
+           <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{t('excursion.title')}</h2>
+           <p class="text-xl text-gray-600 max-w-3xl mx-auto">{t('excursion.subtitle')}</p>
+         </div>
+         <PlayaLargaExcursion />
+       </div>
+     </section>
+
+    <Gallery />
+  </main>
+</Layout>

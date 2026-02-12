@@ -1,0 +1,160 @@
+---
+import { getLangFromUrl, useTranslations } from '../utils/i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const images = [
+  { src: '/images/1.webp', alt: 'View of Havana, Cuba' },
+  { src: '/images/2.webp', alt: 'Varadero Beach' },
+  { src: '/images/cs.webp', alt: 'Trinidad, Cuba' },
+  { src: '/images/cien.webp', alt: 'Cienfuegos, Cuba' },
+  { src: '/images/playa.jpg', alt: 'Playa Larga, Cuba' },
+  { src: '/images/vm.webp', alt: 'Varadero, Cuba' },
+  { src: '/images/vh.webp', alt: 'Varadero-Havana, Cuba' }
+];
+
+
+---
+
+<!-- SEO Meta Tags -->
+<head>
+  <title>Taxi Varadero | Professional Taxi Service in Cuba</title>
+  <meta name="description" content="Premium taxi service in Varadero, Cuba. Safe and reliable transportation for tourists. Professional drivers and comfortable vehicles." />
+  <meta name="keywords" content="Taxi Varadero, Cuba taxi, Varadero transport, airport transfer, professional taxi service" />
+  <meta property="og:title" content="Taxi Varadero | Professional Taxi Service" />
+  <meta property="og:description" content="Experience authentic Cuba with our premium taxi service. Safe, reliable, and professional." />
+  <meta property="og:image" content="/images/1.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={lang === 'es' ? 'es_ES' : lang === 'en' ? 'en_US' : lang === 'fr' ? 'fr_FR' : 'ru_RU'} />
+  <meta name="robots" content="index, follow" />
+</head>
+
+<section class="relative h-[70vh] min-h-[500px] overflow-hidden">
+  <!-- Image Carousel -->
+  <div class="absolute inset-0">
+    {images.map((image, index) => (
+      <div
+        class={`absolute inset-0 transition-opacity duration-2000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+        style={`animation: fadeCarousel 21s infinite ${index * 3}s;`}
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          class="w-full h-full object-cover"
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      </div>
+    ))}
+  </div>
+
+  <!-- Elegant Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20"></div>
+
+  <!-- Content -->
+  <div class="relative h-full flex items-center">
+    <div class="container mx-auto px-6 lg:px-8">
+      <div class="max-w-2xl">
+
+        <!-- Premium Badge -->
+        <div class="inline-flex items-center mb-6 animate-fade-in">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-6 py-2">
+            <span class="text-white text-sm font-medium tracking-wide">
+              {t('banner.badge')}
+            </span>
+          </div>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="text-5xl md:text-7xl font-light text-white mb-4 animate-fade-in [animation-delay:0.2s] tracking-tight">
+          {t('banner.title')}
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-xl md:text-2xl text-white/90 mb-8 animate-fade-in [animation-delay:0.4s] font-light">
+          {t('banner.subtitle')}
+        </p>
+
+        <!-- CTA Button -->
+        <div class="animate-fade-in [animation-delay:0.6s]">
+          <a
+            href="/reservar"
+            class="group inline-flex items-center bg-white text-gray-900 px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+          >
+            {t('banner.cta')}
+            <svg
+              class="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+    <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+      <div class="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeCarousel {
+    0%, 14.28% { opacity: 1; }
+    19.05%, 85.71% { opacity: 0; }
+    90.48%, 100% { opacity: 1; }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    opacity: 0;
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in[style*="animation-delay:0.2s"] {
+    animation-delay: 0.2s;
+  }
+
+  .animate-fade-in[style*="animation-delay:0.4s"] {
+    animation-delay: 0.4s;
+  }
+
+  .animate-fade-in[style*="animation-delay:0.6s"] {
+    animation-delay: 0.6s;
+  }
+
+  /* Smooth transitions for better performance */
+  .transition-opacity {
+    transition-property: opacity;
+  }
+
+  .duration-2000 {
+    transition-duration: 2s;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    section {
+      height: 60vh;
+      min-height: 400px;
+    }
+  }
+</style>

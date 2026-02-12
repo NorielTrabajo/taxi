@@ -1,0 +1,248 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import packages from '../../utils/db.ts';
+import TeamTravel from '../../components/TeamTravel.astro';
+
+// Traducir los paquetes al francés
+const frenchPackages = packages.map(pkg => ({
+  ...pkg,
+  title: pkg.title === 'Varadero - Havana' ? 'Varadero - La Havane' :
+         pkg.title === 'Varadero - Matanzas' ? 'Varadero - Matanzas' :
+         pkg.title === 'Varadero - Airport-Varadero' ? 'Varadero - Aéroport' :
+         pkg.title === 'Varadero - Havana-Airport' ? 'Varadero - Aéroport La Havane' :
+         pkg.title === 'Varadero - Playa Larga' ? 'Varadero - Playa Larga' :
+         pkg.title === 'Cuevas de Saturno & Playa Coral' ? 'Grottes de Saturne & Plage Coral' :
+         pkg.title === 'Custom Tour' ? 'Tour Personnalisé' :
+         pkg.title === 'Varadero - Cienfuegos' ? 'Varadero - Cienfuegos' :
+         pkg.title === 'Varadero - Trinidad' ? 'Varadero - Trinidad' : pkg.title,
+  features: pkg.features.map(feature => 
+    feature === '2-hour direct trip' ? 'Voyage direct de 2 heures' :
+    feature === '1-hour direct trip' ? 'Voyage direct d\'1 heure' :
+    feature === '30-minutes direct trip' ? 'Voyage direct de 30 minutes' :
+    feature === '2-hours direct trip' ? 'Voyage direct de 2 heures' :
+    feature === '3-hour direct trip' ? 'Voyage direct de 3 heures' :
+    feature === 'Hotel pickup' ? 'Prise en charge à l\'hôtel' :
+    feature === 'Air conditioning' ? 'Climatisation' :
+    feature === 'Guide included' ? 'Guide inclus' :
+    feature === 'No guide included' ? 'Guide non inclus' :
+    feature === 'Visit two attractions' ? 'Visite de deux attractions' :
+    feature === 'Personalized itinerary' ? 'Itinéraire personnalisé' :
+    feature === 'Duration: 6-8 hours' ? 'Durée: 6-8 heures' :
+    feature === 'Tour guide' ? 'Guide touristique' :
+    feature === 'Photo stops' ? 'Arrêts photo' :
+    feature === 'Lunch included' ? 'Déjeuner inclus' : feature
+  )
+}));
+---
+
+<Layout title="Forfaits - Taxi Varadero">
+  <main class="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50">
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-red-600 to-red-700 text-white py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Nos Forfaits</h1>
+        <p class="text-xl md:text-2xl opacity-90 mb-8">Découvrez Cuba avec nos tours exclusifs</p>
+        <div class="inline-flex items-center bg-white/20 backdrop-blur-sm rounded-full px-6 py-3">
+          <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-sm font-medium">Jusqu'à 4 personnes par véhicule</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="container mx-auto px-4 -mt-8 relative z-10">
+      <div class="bg-white rounded-2xl shadow-xl p-6 max-w-2xl mx-auto">
+        <div class="relative">
+          <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input 
+            type="text" 
+            placeholder="Rechercher un forfait..." 
+            class="w-full pl-12 pr-4 py-4 border-0 rounded-xl bg-gray-50 focus:bg-white focus:ring-2 focus:ring-red-500 focus:outline-none transition-all text-lg"
+            id="search-input"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages Grid -->
+    <section class="container mx-auto px-4 py-16">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="packages-grid">
+        {frenchPackages.map((pkg, index) => (
+          <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden package-card">
+            <!-- Image -->
+            <div class="relative h-48 overflow-hidden">
+              <img 
+                src={pkg.image} 
+                alt={pkg.title} 
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+              <div class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                {pkg.price}$ USD
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-3 group-hover:text-red-600 transition-colors">
+                {pkg.title}
+              </h3>
+              
+              <!-- Features -->
+              <div class="space-y-2 mb-6">
+                {pkg.features.slice(0, 3).map((feature) => (
+                  <div class="flex items-center text-sm text-gray-600">
+                    <div class="w-2 h-2 bg-green-500 rounded-full mr-3 flex-shrink-0"></div>
+                    <span>{feature}</span>
+                  </div>
+                ))}
+                {pkg.features.length > 3 && (
+                  <div class="text-xs text-gray-500 ml-5">
+                    +{pkg.features.length - 3} autres caractéristiques
+                  </div>
+                )}
+              </div>
+
+              <!-- Actions -->
+              <div class="flex gap-3">
+                <button 
+                  class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 px-4 rounded-xl font-medium transition-colors text-sm toggle-btn"
+                  data-target={`details-${index}`}
+                >
+                  Voir détails
+                </button>
+                <a 
+                  href="/fr/reservar" 
+                  class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 px-4 rounded-xl font-medium transition-colors text-sm text-center"
+                >
+                  Réserver
+                </a>
+              </div>
+
+              <!-- Expandable Details -->
+              <div id={`details-${index}`} class="hidden mt-4 pt-4 border-t border-gray-100">
+                <h4 class="font-semibold text-gray-800 mb-2">Toutes les caractéristiques:</h4>
+                <div class="space-y-1">
+                  {pkg.features.map((feature) => (
+                    <div class="flex items-center text-sm text-gray-600">
+                      <svg class="w-4 h-4 text-green-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                      </svg>
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- No Results Message -->
+      <div id="no-results" class="hidden text-center py-16">
+        <div class="text-gray-400 mb-4">
+          <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.29-1.009-5.824-2.562M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-600 mb-2">Aucun forfait trouvé</h3>
+        <p class="text-gray-500">Essayez avec d'autres termes de recherche</p>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-gradient-to-r from-yellow-400 to-orange-400 py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Besoin de quelque chose de personnalisé?</h2>
+        <p class="text-xl text-white/90 mb-8">Nous créons des tours sur mesure selon vos préférences</p>
+        <a 
+          href="/fr/reservar" 
+          class="inline-flex items-center bg-white text-orange-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors"
+        >
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          Contacter maintenant
+        </a>
+      </div>
+    </section>
+    
+    <!-- Team Travel Section -->
+    <TeamTravel />
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Search functionality
+      function filterPackages() {
+        const searchInput = document.getElementById('search-input');
+        const packageCards = document.querySelectorAll('.package-card');
+        const noResults = document.getElementById('no-results');
+        
+        if (!searchInput || !noResults) return;
+        
+        const searchTerm = (searchInput as HTMLInputElement).value.toLowerCase();
+        let visibleCount = 0;
+
+        packageCards.forEach(card => {
+          const titleElement = card.querySelector('h3');
+          const featureElements = card.querySelectorAll('span');
+          
+          if (!titleElement) return;
+          
+          const title = titleElement.textContent?.toLowerCase() || '';
+          const features = Array.from(featureElements)
+            .map(span => span.textContent?.toLowerCase() || '')
+            .filter(text => text.length > 0);
+          
+          const matches = title.includes(searchTerm) || 
+                         features.some(feature => feature.includes(searchTerm));
+          
+          if (matches) {
+            (card as HTMLElement).style.display = 'block';
+            visibleCount++;
+          } else {
+            (card as HTMLElement).style.display = 'none';
+          }
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      // Toggle details functionality
+      function setupToggleButtons() {
+        const toggleButtons = document.querySelectorAll('.toggle-btn');
+        
+        toggleButtons.forEach(button => {
+          button.addEventListener('click', function(event) {
+            const target = event.target as HTMLButtonElement;
+            const targetId = target.getAttribute('data-target');
+            const details = document.getElementById(targetId || '');
+            
+            if (!details) return;
+            
+            if (details.classList.contains('hidden')) {
+              details.classList.remove('hidden');
+              target.textContent = 'Masquer détails';
+            } else {
+              details.classList.add('hidden');
+              target.textContent = 'Voir détails';
+            }
+          });
+        });
+      }
+
+      // Initialize search
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', filterPackages);
+      }
+
+      // Initialize toggle buttons
+      setupToggleButtons();
+    });
+  </script>
+</Layout>

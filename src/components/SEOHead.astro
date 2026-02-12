@@ -1,0 +1,109 @@
+---
+import { getLangFromUrl, useTranslations, regionData } from '../utils/i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  canonical?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, keywords, image, canonical, type = 'website' } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const region = regionData[lang];
+
+const siteTitle = title || t('seo.title');
+const siteDescription = description || t('seo.description');
+const siteKeywords = keywords || t('seo.keywords');
+const siteImage = image || '/images/varadero-taxi-og.jpg';
+const canonicalURL = canonical || Astro.url.href;
+
+// Generar URLs alternativas para hreflang
+const baseUrl = Astro.site?.href || 'https://varadero-taxi.com';
+const currentPath = Astro.url.pathname.replace(/^\/(en|fr|ru)/, '') || '/';
+
+const alternateUrls = {
+  'es': `${baseUrl}${currentPath}`,
+  'en': `${baseUrl}/en${currentPath}`,
+  'fr': `${baseUrl}/fr${currentPath}`,
+  'ru': `${baseUrl}/ru${currentPath}`
+};
+---
+
+<!-- Meta básicos -->
+<title>{siteTitle}</title>
+<meta name="description" content={siteDescription} />
+<meta name="keywords" content={siteKeywords} />
+<meta name="robots" content="index, follow" />
+<meta name="language" content={lang} />
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Hreflang tags para SEO internacional -->
+{Object.entries(alternateUrls).map(([locale, url]) => (
+  <link rel="alternate" hreflang={locale} href={url} />
+))}
+<link rel="alternate" hreflang="x-default" href={alternateUrls.es} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={siteTitle} />
+<meta property="og:description" content={siteDescription} />
+<meta property="og:image" content={siteImage} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:site_name" content="Varadero Taxi" />
+<meta property="og:locale" content={lang === 'es' ? 'es_ES' : lang === 'en' ? 'en_US' : lang === 'fr' ? 'fr_FR' : 'ru_RU'} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={siteTitle} />
+<meta name="twitter:description" content={siteDescription} />
+<meta name="twitter:image" content={siteImage} />
+
+<!-- Datos estructurados para SEO local -->
+<script type="application/ld+json" is:inline set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "name": "Varadero Taxi",
+  "description": siteDescription,
+  "url": canonicalURL,
+  "telephone": region.phone,
+  "currenciesAccepted": region.currency,
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Varadero",
+      "addressCountry": "CU"
+    },
+    {
+      "@type": "City", 
+      "name": "Havana",
+      "addressCountry": "CU"
+    },
+    {
+      "@type": "City",
+      "name": "Matanzas", 
+      "addressCountry": "CU"
+    }
+  ],
+  "serviceType": "Taxi Service",
+  "provider": {
+    "@type": "Organization",
+    "name": "Varadero Taxi",
+    "url": baseUrl,
+    "telephone": region.phone
+  }
+})} />
+
+<!-- Geo tags para SEO local -->
+<meta name="geo.region" content="CU" />
+<meta name="geo.placename" content="Varadero, Cuba" />
+<meta name="geo.position" content="23.1478;-81.2471" />
+<meta name="ICBM" content="23.1478, -81.2471" />
+
+<!-- Tags específicos por región -->
+{'targetCountries' in region && region.targetCountries && (
+  <meta name="geo.target" content={region.targetCountries.join(',')} />
+)}

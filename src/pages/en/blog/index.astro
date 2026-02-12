@@ -1,0 +1,71 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+// Definir manualmente los posts del blog en inglés
+const blogPosts = [
+  {
+    url: '/blog/cuba-travel-guide-canadians',
+    title: 'Complete Cuba Travel Guide for Canadians - Varadero Taxi Tips',
+    date: '2025-01-15',
+    summary: 'Essential travel guide for Canadian tourists visiting Cuba. Transportation tips, currency exchange, and must-visit destinations from Varadero.',
+    image: '/images/flags/canada.webp',
+    tags: ['Canada', 'Cuba Travel', 'Varadero', 'Travel Tips']
+  },
+  {
+    url: '/blog/guide-voyage-cuba-francais',
+    title: 'Complete Cuba Travel Guide for French Tourists - Transport and Tips',
+    date: '2025-01-15',
+    summary: 'Essential travel guide for French tourists visiting Cuba. Transportation tips, currency exchange, and must-visit destinations from Varadero.',
+    image: '/images/flags/francia.webp',
+    tags: ['France', 'Cuba Travel', 'Varadero', 'Travel Tips']
+  },
+  {
+    url: '/blog/cuba-travel-guide-russians',
+    title: 'Complete Cuba Travel Guide for Russians - Transport and Tips',
+    date: '2025-01-15',
+    summary: 'Essential travel guide for Russian tourists visiting Cuba. Transportation tips, currency exchange, and must-visit destinations from Varadero.',
+    image: '/images/flags/rusia.webp',
+    tags: ['Russia', 'Cuba Travel', 'Varadero', 'Travel Tips']
+  },
+  {
+    url: '/blog/anuncios',
+    title: 'Discover Varadero in Q4 2025: Special Events and Unique Experiences',
+    date: '2025-10-01',
+    summary: 'Varadero awaits you in the last quarter of 2025 with special events, cultural festivals and exclusive activities to end the year in the best way',
+    image: '/images/flags/cuba.jpg',
+    tags: ['Varadero', 'Q4 2025', 'Festivals', 'Events', 'Cuba']
+  }
+];
+---
+
+<Layout title="News - Latest News and Offers in Cuba">
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-red-600 mb-8">News: Latest Offers in Cuba</h1>
+    <p class="mb-6 text-gray-700">Discover the latest news, tips and offers for travelers in Cuba and Varadero. Stay informed and take advantage of the best opportunities!</p>
+    <div class="flex flex-col gap-10 items-center">
+      {blogPosts.map(post => (
+        <a href={post.url} class="w-full max-w-2xl bg-white rounded-2xl shadow-xl hover:shadow-2xl transition border border-yellow-300 p-8 flex flex-col md:flex-row gap-4">
+          <div class="flex-shrink-0 w-16 h-16 mb-4 md:mb-0 md:mr-4">
+            <img
+              src={post.image}
+              alt={post.title}
+              class="w-full h-full object-contain rounded-full bg-white shadow-md"
+            />
+          </div>
+          <div class="flex-1">
+            <h2 class="text-2xl font-bold text-red-700 mb-2">{post.title}</h2>
+            <p class="text-gray-600 mb-2 text-sm">{post.date}</p>
+            <p class="text-gray-700 mb-3">{post.summary}</p>
+            <div class="flex flex-wrap gap-2">
+              {post.tags.map(tag => (
+                <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

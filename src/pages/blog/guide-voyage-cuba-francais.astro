@@ -1,0 +1,211 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const frontmatter = {
+  title: "Guide Complet de Voyage à Cuba pour les Français - Transport et Conseils",
+  date: "2025-01-15",
+  summary: "Guide essentiel pour les touristes français visitant Cuba. Conseils de transport, change de devises et destinations incontournables depuis Varadero.",
+  image: "/images/flags/francia.webp",
+  author: "Équipe Taxi Varadero",
+  tags: ["France", "Voyage Cuba", "Varadero", "Conseils Voyage"]
+};
+---
+
+<Layout title={frontmatter.title}>
+  <main class="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-50 py-16">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <!-- Header Section -->
+      <header class="text-center mb-12">
+        <div class="inline-flex items-center justify-center w-24 h-24 mb-6 rounded-full bg-white shadow-lg">
+          <img
+            src={frontmatter.image}
+            alt={frontmatter.title}
+            class="w-16 h-16 object-contain rounded-full"
+          />
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-red-600 mb-4 leading-tight">
+          {frontmatter.title}
+        </h1>
+        <div class="flex items-center justify-center space-x-6 text-gray-600 mb-6">
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4m-6 0h6m-6 0V7a1 1 0 00-1 1v9a1 1 0 001 1h8a1 1 0 001-1V8a1 1 0 00-1-1h-2"/>
+            </svg>
+            <span>{frontmatter.date}</span>
+          </div>
+          <div class="flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span>{frontmatter.author}</span>
+          </div>
+        </div>
+        <p class="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+          {frontmatter.summary}
+        </p>
+      </header>
+
+      <!-- Content Section -->
+      <article class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="p-8 md:p-12">
+          <div class="prose prose-lg max-w-none">
+
+            <p class="text-lg leading-relaxed text-gray-700 mb-6">
+              <span class="text-6xl font-bold text-red-600 float-left mr-3 mt-1 leading-none font-serif">C</span>uba, la perle des Caraïbes, attire de plus en plus de voyageurs français en quête d'authenticité et de dépaysement. De Varadero à La Havane, découvrez comment profiter au maximum de votre séjour cubain.
+            </p>
+
+            <h2 class="text-3xl font-bold text-red-700 mb-6 mt-10 pb-3 border-b border-red-100">Transport à Cuba : Options et Recommandations</h2>
+
+            <h3 class="text-2xl font-semibold text-red-800 mb-4 mt-8">Pourquoi Choisir un Service de Taxi Professionnel</h3>
+
+            <p class="mb-6 text-lg leading-relaxed text-gray-700">
+              Pour les voyageurs français, le service de taxi privé représente la meilleure option pour découvrir Cuba :
+            </p>
+
+            <ul class="mb-6 pl-8 space-y-3 list-none">
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Confort garanti</strong> - Véhicules climatisés et modernes
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Sécurité</strong> - Chauffeurs professionnels et licenciés
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Flexibilité</strong> - Horaires adaptés à vos besoins
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Communication</strong> - Chauffeurs parlant français/anglais
+              </li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold text-red-800 mb-4 mt-8">Trajets Populaires depuis Varadero</h3>
+
+            <div class="bg-red-50 border-l-4 border-red-500 pl-6 py-4 mb-6">
+              <h4 class="text-xl font-semibold text-gray-800 mb-3">Varadero - La Havane (2 heures)</h4>
+              <ul class="space-y-2">
+                <li class="text-lg text-gray-700">Prix : 160 USD</li>
+                <li class="text-lg text-gray-700">Inclus : Chauffeur professionnel, climatisation, guide</li>
+                <li class="text-lg text-gray-700">Idéal pour : Découverte culturelle et historique</li>
+              </ul>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-blue-500 pl-6 py-4 mb-6">
+              <h4 class="text-xl font-semibold text-gray-800 mb-3">Varadero - Transfert Aéroport</h4>
+              <ul class="space-y-2">
+                <li class="text-lg text-gray-700">Prix : 35 USD</li>
+                <li class="text-lg text-gray-700">Durée : 30 minutes</li>
+                <li class="text-lg text-gray-700">Parfait pour : Arrivées et départs</li>
+              </ul>
+            </div>
+
+            <h2 class="text-3xl font-bold text-red-700 mb-6 mt-10 pb-3 border-b border-red-100">Monnaie et Paiements pour les Français</h2>
+
+            <h3 class="text-2xl font-semibold text-red-800 mb-4 mt-8">Ce qu'il Faut Savoir</h3>
+            <ul class="mb-6 pl-8 space-y-3 list-none">
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Peso Cubain (CUP)</strong> : Monnaie officielle
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Euro</strong> : Accepté dans certains établissements touristiques
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>USD</strong> : Largement accepté
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                <strong>Cartes bancaires</strong> : Limitées, prévoir du liquide
+              </li>
+            </ul>
+
+            <h2 class="text-3xl font-bold text-red-700 mb-6 mt-10 pb-3 border-b border-red-100">Destinations Incontournables depuis Varadero</h2>
+
+            <h3 class="text-2xl font-semibold text-red-800 mb-4 mt-8">1. La Havane - La Capitale Historique</h3>
+            <p class="mb-6 text-lg leading-relaxed text-gray-700">
+              <strong>Distance :</strong> 140 km (2 heures en voiture)<br>
+              <strong>Points d'Intérêt :</strong>
+            </p>
+            <ul class="mb-6 pl-8 space-y-3 list-none">
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                Vieille Havane (Patrimoine UNESCO)
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                Malecón (front de mer)
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                Place d'Armes
+              </li>
+              <li class="text-lg text-gray-700 leading-relaxed relative pl-2">
+                <span class="text-red-500 font-bold text-xl absolute -left-6">•</span>
+                Tours en voitures classiques
+              </li>
+            </ul>
+
+            <h2 class="text-3xl font-bold text-red-700 mb-6 mt-10 pb-3 border-b border-red-100">Questions Fréquentes</h2>
+
+            <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500 mb-6">
+              <h3 class="text-xl font-semibold text-red-600 mb-3">Q: Ai-je besoin d'un visa pour Cuba depuis la France ?</h3>
+              <p class="text-lg text-gray-700">R: Les citoyens français ont besoin d'une carte touristique (visa), disponible à l'aéroport ou via les agences de voyage.</p>
+            </div>
+
+            <div class="bg-red-50 p-6 rounded-lg border-l-4 border-red-500 mb-6">
+              <h3 class="text-xl font-semibold text-red-600 mb-3">Q: Quel est le meilleur moyen d'aller de Varadero à La Havane ?</h3>
+              <p class="text-lg text-gray-700">R: Le service de taxi privé offre le plus de confort et de commodité, environ 2 heures avec arrêts photos.</p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="bg-gradient-to-r from-red-600 to-red-700 text-white p-8">
+          <div class="text-center">
+            <h3 class="text-2xl font-bold mb-4">Prêt pour votre aventure cubaine?</h3>
+            <p class="text-red-100 mb-6">Contactez-nous pour réserver votre transport professionnel</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="https://wa.me/+5353044022"
+                target="_blank"
+                class="inline-flex items-center justify-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition-colors"
+              >
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                WhatsApp
+              </a>
+              <a
+                href="/fr/reservar"
+                class="inline-flex items-center justify-center bg-yellow-500 hover:bg-yellow-600 text-red-900 px-6 py-3 rounded-full font-semibold transition-colors"
+              >
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a1 1 0 011-1h6a1 1 0 011 1v4m-6 0h6m-6 0V7a1 1 0 00-1 1v9a1 1 0 001 1h8a1 1 0 001-1V8a1 1 0 00-1-1h-2"/>
+                </svg>
+                Réserver Maintenant
+              </a>
+            </div>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Navigation -->
+      <nav class="mt-12 text-center">
+        <a
+          href="/blog"
+          class="inline-flex items-center text-red-600 hover:text-red-700 font-semibold transition-colors"
+        >
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          Retour au Blog
+        </a>
+      </nav>
+    </div>
+  </main>
+</Layout>

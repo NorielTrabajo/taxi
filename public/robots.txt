@@ -1,0 +1,43 @@
+User-agent: *
+Allow: /
+Sitemap: https://taxivaradero.com/sitemap.xml
+
+# Bloquear acceso a carpetas administrativas y privadas
+Disallow: /private/
+Disallow: /admin/
+Disallow: /includes/
+
+# Permitir acceso a recursos públicos
+Allow: /public/
+Allow: /images/
+Allow: /icons/
+
+# Permitir acceso a archivos importantes para SEO
+Allow: /sitemap.xml
+Allow: /robots.txt
+
+# Bloquear parámetros de búsqueda y duplicados
+Disallow: /*?*
+
+# Reglas específicas para bots conocidos
+User-agent: Googlebot-Image
+Allow: /images/
+
+User-agent: Bingbot
+Allow: /
+
+# Específico para buscadores rusos
+User-agent: Yandex
+Allow: /
+Allow: /ru/
+Crawl-delay: 1
+
+# Específico para buscadores franceses  
+User-agent: Qwant
+Allow: /
+Allow: /fr/
+
+# Crawl-delay para evitar sobrecarga
+Crawl-delay: 1
+
+# Fin del archivo robots.txt optimizado para SEO internacional

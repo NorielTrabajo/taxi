@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="600" viewBox="0 0 800 600">
+  <!-- Fondo de cielo y mar -->
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="50%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E90FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4682B4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#000080;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="sand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5DEB3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D2B48C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Cielo -->
+  <rect width="800" height="300" fill="url(#sky)" />
+  
+  <!-- Mar -->
+  <rect y="300" width="800" height="150" fill="url(#sea)" />
+  
+  <!-- Playa -->
+  <rect y="450" width="800" height="150" fill="url(#sand)" />
+  
+  <!-- Sol -->
+  <circle cx="650" cy="100" r="60" fill="#FFD700" />
+  <circle cx="650" cy="100" r="50" fill="#FFA500" />
+  
+  <!-- Rayos de sol -->
+  <g stroke="#FFD700" stroke-width="3">
+    <line x1="650" y1="20" x2="650" y2="0" />
+    <line x1="650" y1="180" x2="650" y2="200" />
+    <line x1="570" y1="100" x2="550" y2="100" />
+    <line x1="730" y1="100" x2="750" y2="100" />
+    <line x1="593" y1="43" x2="579" y2="29" />
+    <line x1="707" y1="157" x2="721" y2="171" />
+    <line x1="593" y1="157" x2="579" y2="171" />
+    <line x1="707" y1="43" x2="721" y2="29" />
+  </g>
+  
+  <!-- Nubes -->
+  <g fill="white">
+    <ellipse cx="150" cy="80" rx="60" ry="30" />
+    <ellipse cx="200" cy="70" rx="70" ry="40" />
+    <ellipse cx="250" cy="90" rx="50" ry="25" />
+    <ellipse cx="450" cy="120" rx="70" ry="35" />
+    <ellipse cx="500" cy="100" rx="60" ry="30" />
+    <ellipse cx="550" cy="130" rx="50" ry="25" />
+  </g>
+  
+  <!-- Palmeras -->
+  <g>
+    <!-- Palmera 1 -->
+    <rect x="100" y="450" width="20" height="80" fill="#8B4513" />
+    <g fill="#228B22">
+      <path d="M110,450 C130,420 150,430 160,410 L130,430 Z" />
+      <path d="M110,450 C90,420 70,430 60,410 L90,430 Z" />
+      <path d="M110,450 C130,430 150,440 170,430 L130,440 Z" />
+      <path d="M110,450 C90,430 70,440 50,430 L90,440 Z" />
+      <path d="M110,450 C120,420 120,410 110,390 L110,420 Z" />
+    </g>
+    
+    <!-- Palmera 2 -->
+    <rect x="650" y="450" width="20" height="90" fill="#8B4513" />
+    <g fill="#228B22">
+      <path d="M660,450 C680,420 700,430 710,410 L680,430 Z" />
+      <path d="M660,450 C640,420 620,430 610,410 L640,430 Z" />
+      <path d="M660,450 C680,430 700,440 720,430 L680,440 Z" />
+      <path d="M660,450 C640,430 620,440 600,430 L640,440 Z" />
+      <path d="M660,450 C670,420 670,410 660,390 L660,420 Z" />
+    </g>
+  </g>
+  
+  <!-- Bote -->
+  <g>
+    <path d="M300,380 L400,380 L420,400 L280,400 Z" fill="#A52A2A" />
+    <rect x="340" y="340" width="5" height="40" fill="#8B4513" />
+    <path d="M345,340 L345,380 L380,360 Z" fill="#FFFFFF" />
+  </g>
+  
+  <!-- Olas -->
+  <g stroke="#FFFFFF" stroke-width="2" fill="none">
+    <path d="M50,350 Q75,340 100,350 Q125,360 150,350" />
+    <path d="M200,370 Q225,360 250,370 Q275,380 300,370" />
+    <path d="M450,360 Q475,350 500,360 Q525,370 550,360" />
+    <path d="M600,380 Q625,370 650,380 Q675,390 700,380" />
+  </g>
+  
+  <!-- Texto -->
+  <g>
+    <rect x="200" y="50" width="400" height="80" rx="20" ry="20" fill="rgba(0,0,0,0.5)" />
+    <text x="400" y="90" font-family="Arial" font-size="36" font-weight="bold" fill="white" text-anchor="middle">Playa Larga</text>
+    <text x="400" y="120" font-family="Arial" font-size="18" fill="white" text-anchor="middle">Bahía de Cochinos, Cuba</text>
+  </g>
+  
+  <!-- Peces -->
+  <g fill="#FF6347">
+    <path d="M150,330 L160,340 L160,320 Z" />
+    <path d="M500,340 L510,350 L510,330 Z" />
+    <path d="M350,350 L360,360 L360,340 Z" />
+  </g>
+  
+  <!-- Sombrilla de playa -->
+  <g>
+    <line x1="200" y1="450" x2="200" y2="500" stroke="#8B4513" stroke-width="5" />
+    <path d="M150,450 Q200,420 250,450" fill="#FF6347" stroke="#8B4513" stroke-width="2" />
+  </g>
+  
+  <!-- Silla de playa -->
+  <rect x="220" y="480" width="40" height="5" fill="#CD853F" />
+  <rect x="225" y="485" width="5" height="20" fill="#CD853F" />
+  <rect x="250" y="485" width="5" height="20" fill="#CD853F" />
+  <rect x="220" y="505" width="40" height="5" fill="#CD853F" />
+  <path d="M225,485 L225,465 L250,485" fill="#4169E1" stroke="#CD853F" stroke-width="1" />
+  
+  <!-- Vegetación tropical -->
+  <g fill="#228B22">
+    <ellipse cx="50" y="480" rx="30" ry="15" />
+    <ellipse cx="750" y="480" rx="30" ry="15" />
+    <ellipse cx="400" y="500" rx="40" ry="20" />
+  </g>
+</svg>

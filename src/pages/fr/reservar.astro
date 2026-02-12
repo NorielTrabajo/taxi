@@ -1,0 +1,317 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import packages from '../../utils/db.ts';
+import TeamTravel from '../../components/TeamTravel.astro';
+---
+
+<Layout 
+  title="Réserver Votre Taxi - Transport Varadero Cuba"
+  description="Réservez votre service de taxi à Varadero, Cuba. Transfers professionnels vers La Havane, Matanzas, l'aéroport et plus de destinations. Disponible 24/7."
+  keywords="réserver taxi varadero, réservation taxi cuba, transport varadero, réservation transfert havane"
+>
+  <main class="container mx-auto px-4 py-8">
+    <section class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-red-600 mb-4">Réservez Votre Service de Taxi</h1>
+      <p class="text-xl text-gray-700">Transport professionnel dans toute Cuba</p>
+    </section>
+
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <h2 class="text-2xl font-bold text-red-600 mb-6">Informations de Contact</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- WhatsApp Contact -->
+          <div class="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 text-green-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <h3 class="text-xl font-bold text-green-800">WhatsApp (Recommandé)</h3>
+            </div>
+            <p class="text-gray-700 mb-4">Moyen le plus rapide de réserver et d'obtenir une confirmation instantanée</p>
+            <a href="https://wa.me/+5353044022?text=Bonjour, je voudrais réserver un service de taxi à Varadero" 
+               target="_blank" 
+               class="bg-green-600 text-white px-6 py-3 rounded-full hover:bg-green-700 transition duration-300 inline-block">
+              Chat sur WhatsApp
+            </a>
+            <p class="text-sm text-gray-600 mt-2">+53 5304 4022</p>
+          </div>
+
+          <!-- Email Contact -->
+          <div class="bg-blue-50 p-6 rounded-lg border-2 border-blue-200">
+            <div class="flex items-center mb-4">
+              <svg class="w-8 h-8 text-blue-600 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <h3 class="text-xl font-bold text-blue-800">Email</h3>
+            </div>
+            <p class="text-gray-700 mb-4">Envoyez-nous les détails de votre réservation et vos exigences</p>
+            <a href="mailto:taxivaraderocuba@gmail.com?subject=Demande de Réservation de Taxi&body=Bonjour, je voudrais réserver un service de taxi. Veuillez fournir des détails sur:" 
+               class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 transition duration-300 inline-block">
+              Envoyer Email
+            </a>
+            <p class="text-sm text-gray-600 mt-2">taxivaraderocuba@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Information -->
+      <div class="bg-yellow-50 rounded-lg p-8 mb-8">
+        <h2 class="text-2xl font-bold text-red-600 mb-6">Informations de Réservation</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Ce qu'il faut inclure dans votre message:</h3>
+            <ul class="space-y-2 text-gray-700">
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Lieu de prise en charge (nom de l'hôtel/adresse)
+              </li>
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Destination
+              </li>
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Date et heure
+              </li>
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Nombre de passagers
+              </li>
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Exigences spéciales (sièges pour enfants, etc.)
+              </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Notre temps de réponse:</h3>
+            <div class="space-y-3">
+              <div class="flex items-center">
+                <div class="bg-green-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-gray-700">WhatsApp: En 15 minutes</span>
+              </div>
+              <div class="flex items-center">
+                <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <span class="text-gray-700">Email: En 2 heures</span>
+              </div>
+            </div>
+            
+            <div class="mt-6 p-4 bg-red-100 rounded-lg">
+              <p class="text-red-800 font-semibold">Disponible 24/7</p>
+              <p class="text-red-700 text-sm">Nous répondons aux réservations à toute heure de la journée</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Routes -->
+      <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <h2 class="text-2xl font-bold text-red-600 mb-6">Routes Populaires et Prix</h2>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {packages.map((pkg) => (
+            <div class="border border-gray-200 rounded-lg p-4">
+              <h3 class="font-bold text-gray-800 mb-2">{pkg.title}</h3>
+              <p class="text-2xl font-bold text-green-600 mb-2">${pkg.price} USD</p>
+              <p class="text-sm text-gray-600">{pkg.features[0]}</p>
+            </div>
+          ))}
+        </div>
+        
+        <div class="mt-6 p-4 bg-gray-100 rounded-lg">
+          <p class="text-gray-700 text-sm">
+            <strong>Note:</strong> Les prix incluent un chauffeur professionnel, la climatisation et le carburant. 
+            Services de guide inclus où spécifié. Nous acceptons les paiements en USD, EUR ou Pesos Cubains.
+          </p>
+        </div>
+      </div>
+
+      <!-- Booking Form -->
+      <div class="bg-white p-8 rounded-lg shadow-lg border-2 border-yellow-400">
+        <h2 class="text-2xl font-bold text-red-600 mb-6">Formulaire de Réservation</h2>
+        <form id="bookingForm" class="space-y-6">
+          <div>
+            <label for="name" class="block text-gray-700 font-bold mb-2">Nom Complet</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-gray-700 font-bold mb-2">Adresse Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            />
+          </div>
+
+          <div>
+            <label for="route" class="block text-gray-700 font-bold mb-2">Route</label>
+            <select
+              id="route"
+              name="route"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            >
+              <option value="">Sélectionnez une route</option>
+              {packages.map((pkg) => (
+                <option value={pkg.title.toLowerCase().replace(/\s+/g, "-")}>
+                  {pkg.title}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label for="date" class="block text-gray-700 font-bold mb-2">Date de Voyage</label>
+            <input
+              type="date"
+              id="date"
+              name="date"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            />
+          </div>
+
+          <div>
+            <label for="passengers" class="block text-gray-700 font-bold mb-2">Nombre de Passagers</label>
+            <input
+              type="number"
+              id="passengers"
+              name="passengers"
+              min="1"
+              max="14"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            />
+            <p class="text-sm text-gray-600 mt-1">Pour les groupes de 5+ personnes, nous recommandons notre service Voyage en Équipe</p>
+          </div>
+
+          <div>
+            <label for="serviceType" class="block text-gray-700 font-bold mb-2">Type de Service</label>
+            <select
+              id="serviceType"
+              name="serviceType"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            >
+              <option value="">Sélectionnez le type de service</option>
+              <option value="standard">Service Standard (1-4 personnes)</option>
+              <option value="team-travel">Voyage en Équipe (5+ personnes)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="hotel" class="block text-gray-700 font-bold mb-2">Hôtel à Cuba</label>
+            <input
+              type="text"
+              id="hotel"
+              name="hotel"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-red-500"
+            />
+          </div>
+
+          <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+            <p class="text-sm text-gray-700">
+              <strong>Note:</strong> Les prix sont en USD et peuvent varier selon la saison et la disponibilité. 
+              Nous vous contacterons pour confirmer le prix final et les détails de votre réservation.
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-red-600 text-white py-3 px-6 rounded-full hover:bg-red-700 transition duration-300"
+          >
+            Réserver Maintenant
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Team Travel Section -->
+    <TeamTravel />
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('bookingForm') as HTMLFormElement;
+      
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          
+          try {
+            const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+            if (!submitButton) return;
+            
+            const originalText = submitButton.textContent || 'Réserver Maintenant';
+            submitButton.textContent = 'Envoi en cours...';
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+            const { name, email, route, date, passengers, hotel, serviceType } = Object.fromEntries(formData.entries());
+            
+            // Create WhatsApp message
+            const serviceTypeText = serviceType === 'team-travel' ? 'Voyage en Équipe (5+ personnes)' : 'Service Standard (1-4 personnes)';
+            const message = `Bonjour! Je voudrais réserver un service de taxi:
+
+👤 Nom: ${name}
+📧 Email: ${email}
+🚗 Route: ${route}
+📅 Date: ${date}
+👥 Passagers: ${passengers}
+🏨 Hôtel: ${hotel}
+🚐 Type de Service: ${serviceTypeText}
+
+Veuillez confirmer la disponibilité et le prix final.`;
+
+            const whatsappUrl = `https://wa.me/+5353044022?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            alert('Merci pour votre réservation! Vous serez redirigé vers WhatsApp pour finaliser votre demande.');
+            form.reset();
+            
+          } catch (error) {
+            console.error('Error:', error);
+            alert('Une erreur s\'est produite. Veuillez réessayer.');
+          } finally {
+            const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+            if (submitButton) {
+              submitButton.textContent = 'Réserver Maintenant';
+              submitButton.disabled = false;
+            }
+          }
+        });
+      }
+    });
+  </script>
+</Layout>
